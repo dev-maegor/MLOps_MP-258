@@ -1,0 +1,24 @@
+data:
+  raw_train: data/raw/train.csv
+  raw_later: data/raw/later.csv
+  holdout_features: data/raw/holdout_features.csv
+
+schema:
+  id_col: record_id
+  date_col: date
+  group_col: zone
+  target_col: fare_rs
+  numeric_features:
+    - distance_km
+    - wait_min
+    - passengers
+    - hour
+    - luggage_bags
+    - fuel_price_rs
+  categorical_features:
+    - booking
+    - zone
+
+audit:
+  stuck_sensor_min_days: 7
+  unit_factors: [10, 12, 60, 100, 1000]

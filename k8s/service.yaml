@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mp258-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: mp258-api
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8000

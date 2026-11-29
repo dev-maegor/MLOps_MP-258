@@ -22,3 +22,63 @@ schema:
 audit:
   stuck_sensor_min_days: 7
   unit_factors: [10, 12, 60, 100, 1000]
+
+cleaning:
+  unit_mixup:
+    column: wait_min
+    group_value: Market
+    factor: 60
+  stuck_sensor:
+    start_date: "2026-02-11"
+    end_date: "2026-02-26"
+  target_typos:
+    factor: 10
+  spelling_variants:
+    column: booking
+    mapping:
+      str: street
+      street: street
+      sta: stand
+      stand: stand
+      app: app
+
+training:
+  cv_folds: 5
+  random_state: 42
+  model_output_path: models/model.joblib
+  candidates:
+    - name: ridge_alpha_0_1
+      model_type: ridge
+      params:
+        alpha: 0.1
+    - name: ridge_alpha_1_0
+      model_type: ridge
+      params:
+        alpha: 1.0
+    - name: ridge_alpha_10_0
+      model_type: ridge
+      params:
+        alpha: 10.0
+    - name: huber_epsilon_1_35
+      model_type: huber
+      params:
+        epsilon: 1.35
+        max_iter: 500
+    - name: gradient_boosting
+      model_type: gbr
+      params:
+        n_estimators: 200
+        learning_rate: 0.05
+        max_depth: 3
+        random_state: 42
+    - name: random_forest
+      model_type: random_forest
+      params:
+        n_estimators: 200
+        max_depth: 10
+        random_state: 42
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: mp258-fare-v1
+  registered_model_name: mp258-fare-model

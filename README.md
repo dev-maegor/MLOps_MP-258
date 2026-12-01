@@ -25,7 +25,6 @@ The Surat Auto Drivers' Cooperative is launching a ride-booking app where riders
 | `S24CSEU0808` | DishubhSingh |
 | `S24CSEU0787` | G. RamanjaneyaREDDY |
 | `S24CSEU0771` | GyanendraPrakash |
-| `S24CSEU0785` | GOUTAMMITTAL |
 | `S24CSEU0817` | DhruvPrajapati |
 
 ## Datasets

@@ -101,7 +101,13 @@ def retrain_v2(params_path: str | Path = "params.yaml") -> dict[str, Any]:
     decision = "promote" if promote else "keep"
 
     mlflow.set_tracking_uri(mlflow_cfg["tracking_uri"])
-    mlflow.set_experiment(mlflow_cfg["experiment_name"])
+    retrain_exp_name = mlflow_cfg.get("retrain_experiment_name", mlflow_cfg["experiment_name"])
+    client = MlflowClient(tracking_uri=mlflow_cfg["tracking_uri"])
+    if client.get_experiment_by_name(retrain_exp_name) is None:
+        artifact_dir = Path("mlruns/v2").resolve()
+        artifact_dir.mkdir(parents=True, exist_ok=True)
+        client.create_experiment(retrain_exp_name, artifact_location=artifact_dir.as_uri())
+    mlflow.set_experiment(retrain_exp_name)
 
     with mlflow.start_run(run_name=f"v2_{best_cand['model_name']}") as run:
         mlflow.log_param("stage", "retrain_v2")

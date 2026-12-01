@@ -81,4 +81,5 @@ training:
 mlflow:
   tracking_uri: sqlite:///mlflow.db
   experiment_name: mp258-fare-v1
+  retrain_experiment_name: mp258-fare-v2
   registered_model_name: mp258-fare-model
